@@ -220,6 +220,14 @@ p {
     font-weight: 700 !important;
 }
 
+.nyu-badge {
+    height: 1.1em;
+    width: 1.1em;
+    vertical-align: -0.18em;
+    margin-left: 0.2em;
+    display: inline-block;
+}
+
 .about-content ul {
     list-style: none;
     padding-left: 0;
