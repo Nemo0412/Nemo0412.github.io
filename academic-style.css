@@ -427,6 +427,10 @@ h2::after {
     font-weight: 600;
 }
 
+.nowrap {
+    white-space: nowrap;
+}
+
 .news-badge {
     height: 1.05em;
     width: auto;
@@ -746,36 +750,93 @@ footer {
 }
 
 @media (max-width: 700px) {
+    html {
+        scroll-padding-top: 112px;
+    }
+
     .site-header {
         height: auto;
-        padding: 10px 0;
+        padding: 10px 0 8px;
     }
 
     .header-inner {
+        position: relative;
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
-        padding: 0 20px;
+        padding: 0 18px;
     }
 
     .nav {
         width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
         padding-bottom: 2px;
-        gap: 4px;
+        gap: 2px;
+    }
+
+    .nav::-webkit-scrollbar {
+        display: none;
     }
 
     .nav a {
         padding: 5px 10px;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
+    }
+
+    .nav a.nav-cv {
+        position: absolute;
+        top: 0;
+        right: 18px;
+        margin-left: 0;
+        padding: 4px 12px;
+        font-size: 0.82rem;
     }
 
     .page {
-        padding: 36px 20px 28px;
+        padding: 32px 18px 28px;
     }
 
     section {
-        margin-bottom: 52px;
+        margin-bottom: 48px;
+    }
+
+    .hero {
+        align-items: center;
+        gap: 22px;
+        margin-bottom: 32px;
+    }
+
+    .hero-eyebrow,
+    .hero-text h1 {
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 2.1rem;
+        margin-bottom: 14px;
+    }
+
+    .hero-bio {
+        font-size: 0.96rem;
+        line-height: 1.72;
+        margin-bottom: 20px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .action-pill {
+        padding: 6px 12px;
+        font-size: 0.83rem;
+    }
+
+    .profile-img {
+        width: 148px;
+        height: 178px;
     }
 
     .news-list li {
@@ -790,19 +851,33 @@ footer {
     .publication {
         flex-direction: column;
         align-items: stretch;
-        padding: 16px;
-        gap: 14px;
+        padding: 14px;
+        gap: 12px;
     }
 
     .pub-thumb {
         flex: none;
         width: 100%;
-        height: 175px;
+        height: auto;
+        padding: 10px;
+    }
+
+    .pub-thumb img {
+        max-height: 185px;
     }
 
     .experience-item {
         flex-direction: column;
         gap: 4px;
+    }
+
+    .footer-meta {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .footer-sep {
+        display: none;
     }
 }
 
