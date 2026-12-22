@@ -458,6 +458,14 @@ p {
     line-height: 1.5;
 }
 
+.venue strong {
+    color: var(--accent-color);
+    background: #e8f1fb;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
 .description {
     margin-bottom: 15px;
     color: var(--text-color);
