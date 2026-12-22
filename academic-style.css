@@ -181,7 +181,7 @@ h2::after {
 /* Hero / About Section */
 .hero {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 52px;
     margin-bottom: 40px;
@@ -274,12 +274,12 @@ h2::after {
 }
 
 .hero-photo {
-    flex: 0 0 212px;
+    flex: 0 0 248px;
 }
 
 .profile-img {
-    width: 212px;
-    height: 212px;
+    width: 248px;
+    height: 298px;
     border-radius: var(--radius-lg);
     object-fit: cover;
     display: block;
@@ -718,6 +718,7 @@ footer {
 @media (max-width: 820px) {
     .hero {
         flex-direction: column-reverse;
+        align-items: flex-start;
         gap: 28px;
     }
 
@@ -726,8 +727,8 @@ footer {
     }
 
     .profile-img {
-        width: 152px;
-        height: 152px;
+        width: 160px;
+        height: 192px;
     }
 
     .hero-text h1 {
