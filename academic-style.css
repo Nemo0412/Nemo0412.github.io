@@ -46,7 +46,7 @@
     --surface: #191820;
     --surface-subtle: #23212c;
     --header-bg: rgba(17, 16, 21, 0.86);
-    --thumb-bg: #f5f4f8;
+    --thumb-bg: #17171a;
     --ink: #f3f2f7;
     --ink-secondary: #cbc8d8;
     --ink-muted: #938fa4;
@@ -595,7 +595,11 @@ h2::after {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
-    transition: transform 0.25s ease;
+    transition: transform 0.25s ease, filter 0.2s ease;
+}
+
+[data-theme="dark"] .pub-thumb img {
+    filter: invert(0.91) hue-rotate(180deg) saturate(1.08);
 }
 
 .pub-thumb:hover img {
@@ -805,11 +809,15 @@ footer {
 .lightbox img {
     max-width: min(1080px, 94vw);
     max-height: 86vh;
-    background: var(--thumb-bg);
+    background: #ffffff;
     padding: 14px;
     border-radius: var(--radius-md);
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     object-fit: contain;
+}
+
+[data-theme="dark"] .lightbox img {
+    filter: invert(0.91) hue-rotate(180deg) saturate(1.08);
 }
 
 /* Responsive */
