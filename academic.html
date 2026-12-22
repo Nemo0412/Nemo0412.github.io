@@ -384,7 +384,9 @@
 
         // Active navigation highlighting
         const sections = document.querySelectorAll('section[id]');
+        const navContainer = document.querySelector('.nav');
         const navLinks = document.querySelectorAll('.nav a[href^="#"]');
+        let lastActiveId = '';
 
         function updateActiveNav() {
             let current = sections[0] ? sections[0].id : '';
@@ -397,9 +399,17 @@
                     }
                 });
             }
+            let activeLink = null;
             navLinks.forEach(link => {
-                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+                const isActive = link.getAttribute('href') === `#${current}`;
+                link.classList.toggle('active', isActive);
+                if (isActive) activeLink = link;
             });
+            if (current !== lastActiveId && activeLink && navContainer && navContainer.scrollWidth > navContainer.clientWidth) {
+                const targetLeft = activeLink.offsetLeft - (navContainer.clientWidth - activeLink.offsetWidth) / 2;
+                navContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            }
+            lastActiveId = current;
         }
 
         window.addEventListener('scroll', updateActiveNav, { passive: true });
