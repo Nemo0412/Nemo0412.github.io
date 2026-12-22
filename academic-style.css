@@ -429,9 +429,9 @@ h2::after {
 
 .news-badge {
     height: 1.05em;
-    width: 1.05em;
+    width: auto;
     vertical-align: -0.15em;
-    margin-left: 0.2em;
+    margin-left: 0.25em;
     display: inline-block;
     border-radius: 2px;
 }
